@@ -16,6 +16,7 @@
             <a href="{% url 'books:book_detail' book.id %}" class="btn btn-primary">
               Читать подробнее
             </a>
+            <p class="card-text">Жанр: <a href="{% url 'books:genre_books' book.genre %}">{{ book.genre }}</a></p>
           </div>
         </article>
       </div>

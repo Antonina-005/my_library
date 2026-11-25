@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}
+  Жанр: {{ genre_slug }}
+{% endblock %}
+{% block content %}
+  <h1 class="mb-4">Жанр: {{ genre_slug }}</h1>
+  <div class="row">
+    {% for book in books %}
+      <div class="col-12 col-md-6 my-2">
+        <article class="card">
+          <div class="card-body">
+            <h2 class="card-title">{{ book.title }}</h2>
+            <p class="card-text">Автор: {{ book.author }}</p>
+            <p class="card-text">Год издания: {{ book.year }}</p>
+            <p class="card-text">{{ book.description|truncatewords:10 }}</p>
+            <a href="{% url 'books:book_detail' book.id %}" class="btn btn-primary">
+              Читать подробнее
+            </a>
+          </div>
+        </article>
+      </div>
+    {% endfor %}
+  </div>
+{% endblock %}

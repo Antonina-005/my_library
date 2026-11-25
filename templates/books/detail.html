@@ -8,6 +8,7 @@
     <ul>
       <li>Автор: {{ book.author }}</li>
       <li>Год издания: {{ book.year }}</li>
+      <li>Жанр: <a href="{% url 'books:genre_books' book.genre %}">{{ book.genre }}</a></li>
     </ul>
     <p class="mt-3">{{ book.description }}</p>
     <a href="{% url 'books:index' %}" class="btn btn-secondary mt-3">
@@ -15,15 +16,3 @@
     </a>
   </article>
 {% endblock %}
-
-
-Когда закрывается окно терминала или перезагружается VS Code, виртуальное окружение всегда отключается само — это стандартное поведение, его просто нужно включать при каждом новом открытии терминала.
-
-source путь_до_папки/venv/bin/activate
-
-source venv/bin/activate
-source ../venv/bin/activate
-
-Установи и запусти линтер flake8:
-В терминале (при активном (venv), в папке с manage.py) выполни:bash
-pip install flake8 && flake8

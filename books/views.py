@@ -41,5 +41,9 @@ def book_detail(request, id):
 
 
 def genre_books(request, genre_slug):
-    context = {'genre_slug': genre_slug}
+    filtered_books = [book for book in books if book['genre'] == genre_slug]
+    context = {
+        'genre_slug': genre_slug,
+        'books': filtered_books,
+    }
     return render(request, 'books/genre.html', context)
