@@ -1,47 +1,22 @@
-from django.http import Http404  # type: ignore
-from django.shortcuts import render  # type: ignore
+from django.shortcuts import get_object_or_404, render
 
-books = [
-    {
-        'id': 0,
-        'title': 'Мемуары',
-        'author': 'А. Н. Бенуа',
-        'year': 1980,
-        'genre': 'memoirs',
-        'description': (
-            'Воспоминания видных деятелей культуры и искусства '
-            'о жизни и творчестве.'
-        ),
-    },
-    {
-        'id': 1,
-        'title': 'Письма',
-        'author': 'А. П. Чехов',
-        'year': 1974,
-        'genre': 'letters',
-        'description': (
-            'Переписка с друзьями, семьёй и коллегами по театру и литературе.'
-        ),
-    },
-]
-
-BOOKS_DICT = {book['id']: book for book in books}
+from .models import Book
 
 
 def index(request):
-    context = {'books': books[::-1]}
+    books = Book.objects.all()
+    context = {'books': books}
     return render(request, 'books/index.html', context)
 
 
 def book_detail(request, id):
-    if id not in BOOKS_DICT:
-        raise Http404(f'Книга с id {id} не найдена')
-    context = {'book': BOOKS_DICT[id]}
+    book = get_object_or_404(Book, id=id)
+    context = {'book': book}
     return render(request, 'books/detail.html', context)
 
 
 def genre_books(request, genre_slug):
-    filtered_books = [book for book in books if book['genre'] == genre_slug]
+    filtered_books = Book.objects.filter(genre=genre_slug)
     context = {
         'genre_slug': genre_slug,
         'books': filtered_books,
